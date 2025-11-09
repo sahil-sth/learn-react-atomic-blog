@@ -1,4 +1,4 @@
-import { memo, useEffect, useState } from "react";
+import { memo, useEffect, useState, useMemo } from "react";
 import { faker } from "@faker-js/faker";
 
 function createRandomPost() {
@@ -14,10 +14,13 @@ function App() {
   );
   const [searchQuery, setSearchQuery] = useState("");
   const [isFakeDark, setIsFakeDark] = useState(false);
-  const archiveOptions = {
-    show: false,
-    title: "More archive posts including the actual posts",
-  };
+
+  const archiveOptions = useMemo(() => {
+    return {
+      show: false,
+      title: `More archive posts including ${posts.length} main posts`,
+    };
+  }, [posts.length]);
 
   // Derived state. These are the posts that will actually be displayed
   const searchedPosts =
